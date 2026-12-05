@@ -47,7 +47,7 @@ export function ServicesCatalog({
           <div
             role="tablist"
             aria-label="Фильтр услуг по категориям"
-            className="flex flex-wrap gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5"
+            className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5"
           >
             {availableCategories.map((category) => {
               const isSelected = activeCategory === category;
@@ -58,7 +58,7 @@ export function ServicesCatalog({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative min-h-9 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                  className={`relative min-h-9 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors active:scale-[0.98] ${
                     isSelected
                       ? "text-white"
                       : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -68,7 +68,7 @@ export function ServicesCatalog({
                     <motion.span
                       layoutId="service-tab-pill"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-md bg-[var(--accent)]"
+                      className="absolute inset-0 rounded-lg bg-[var(--accent)]"
                       aria-hidden="true"
                     />
                   )}
@@ -130,7 +130,7 @@ export function ServicesCatalog({
                       <button
                         type="button"
                         onClick={() => onSelectService(service.title)}
-                        className="min-h-10 shrink-0 rounded-md border border-[var(--border-strong)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
+                        className="min-h-10 shrink-0 whitespace-nowrap rounded-lg border border-[var(--border-strong)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] transition-all hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white active:scale-[0.98]"
                       >
                         Выбрать
                       </button>

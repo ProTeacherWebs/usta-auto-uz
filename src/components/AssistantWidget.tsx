@@ -212,19 +212,19 @@ export function AssistantWidget() {
               onSubmit={handleFormSubmit}
               className="flex items-center gap-2 border-t border-[var(--border-subtle)] bg-[#131519] p-3"
             >
-              <input
+                <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Задайте вопрос по ремонту или цене..."
                 aria-label="Сообщение ассистенту"
-                className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[#0B0C0E] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none focus:border-[var(--accent)]"
+                className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[#0B0C0E] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-neutral-400 outline-none focus:border-[var(--accent)]"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
                 aria-label="Отправить вопрос"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-50"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-white transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
               </button>
@@ -238,7 +238,7 @@ export function AssistantWidget() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Свернуть AI-ассистента" : "Открыть AI-ассистента"}
-        className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/20 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(255,77,28,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+        className="inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap rounded-lg border border-white/20 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(232,71,24,0.35)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         <span>{open ? "Свернуть" : "Спросить мастера"}</span>

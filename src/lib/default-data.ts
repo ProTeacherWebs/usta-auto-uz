@@ -47,9 +47,9 @@ export const SERVICE_CATEGORIES: Array<"Все" | ServiceCategory> = [
 
 export const DEFAULT_SETTINGS: SiteSettingsMap = {
   brand_name: "USTA AUTO",
-  hero_title: "Честный сервис и точная смета в сумах до начала работ",
+  hero_title: "Точная смета в сумах до начала ремонта",
   hero_subtitle:
-    "Обслуживаем Chevrolet, Kia, Hyundai, BYD и Toyota в Ташкенте. Сначала осматриваем автомобиль на подъёмнике и фиксируем цену в заказ-наряде, затем приступаем к ремонту.",
+    "Обслуживаем Chevrolet, Kia, Hyundai, BYD и Toyota в Ташкенте. Сначала осматриваем авто, затем фиксируем цену.",
   address: "г. Ташкент, Мирзо-Улугбекский район, ул. Темура Малика, 146",
   landmark: "Ориентир: перекрёсток массива Карасу-1",
   phone_primary: "+998 71 200 45 67",

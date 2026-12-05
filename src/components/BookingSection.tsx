@@ -122,7 +122,7 @@ export function BookingSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Азиз"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-400 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -141,7 +141,7 @@ export function BookingSection({
                 value={phone}
                 onChange={(e) => setPhone(formatUzPhoneInput(e.target.value))}
                 placeholder="+998 90 123 45 67"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 font-mono text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 font-mono text-sm text-[var(--ink-primary)] placeholder:text-neutral-400 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -159,7 +159,7 @@ export function BookingSection({
                 value={carModel}
                 onChange={(e) => setCarModel(e.target.value)}
                 placeholder="Chevrolet Cobalt 2022"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-400 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -175,7 +175,7 @@ export function BookingSection({
                 name="serviceName"
                 value={selectedService}
                 onChange={(e) => onServiceChange(e.target.value)}
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent)]"
+                className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent)]"
               >
                 <option value="">Нужна консультация / осмотр</option>
                 {services.map((item) => (
@@ -201,7 +201,7 @@ export function BookingSection({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Например: стук справа на неровностях, желательно заехать после 17:00"
-              className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
+              className="mt-1.5 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-400 outline-none transition-colors focus:border-[var(--accent)]"
             />
           </div>
 
@@ -231,10 +231,10 @@ export function BookingSection({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98] disabled:opacity-60"
             >
               {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-              <span>{submitting ? "Отправка..." : "Отправить заявку"}</span>
+              <span>{submitting ? "Отправка..." : "Записаться"}</span>
             </button>
           </div>
         </form>

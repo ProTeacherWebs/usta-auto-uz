@@ -116,9 +116,9 @@ export function RemotionShowcaseSection({
             <button
               type="button"
               onClick={() => onSelectService(activePreset.serviceTarget)}
-              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+              className="mt-6 inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-lg bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98]"
             >
-              Записаться по сценарию ({activePreset.carName})
+              Записаться
             </button>
           </div>
 

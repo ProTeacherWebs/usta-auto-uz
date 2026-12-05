@@ -171,9 +171,9 @@ export function StackedCasesSection({
                     <button
                       type="button"
                       onClick={() => onSelectService(card.serviceTarget)}
-                      className="min-h-10 rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+                      className="min-h-10 whitespace-nowrap rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98]"
                     >
-                      Записаться на пост
+                      Записаться
                     </button>
                   </div>
                 </div>
