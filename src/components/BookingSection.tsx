@@ -86,7 +86,7 @@ export function BookingSection({
   return (
     <section
       id="booking"
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-14 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 sm:py-20"
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
@@ -96,7 +96,7 @@ export function BookingSection({
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
             Оставьте контакты в формате Узбекистана (+998). Заявка сразу попадёт мастеру-приёмщику в панель управления и в Telegram-бот.
           </p>
-          <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--ink-secondary)]">
+          <div className="mt-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4 text-sm text-[var(--ink-secondary)]">
             Осмотр и точный расчёт в узбекских сумах выполняются до начала ремонта. Если вы не знаете точную причину поломки, опишите симптомы в комментарии.
           </div>
         </div>
@@ -104,7 +104,7 @@ export function BookingSection({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 lg:col-span-7"
+          className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 lg:col-span-7"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -122,7 +122,7 @@ export function BookingSection({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Азиз"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--ink-primary)]"
+                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -141,7 +141,7 @@ export function BookingSection({
                 value={phone}
                 onChange={(e) => setPhone(formatUzPhoneInput(e.target.value))}
                 placeholder="+998 90 123 45 67"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 font-mono text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--ink-primary)]"
+                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 font-mono text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -159,7 +159,7 @@ export function BookingSection({
                 value={carModel}
                 onChange={(e) => setCarModel(e.target.value)}
                 placeholder="Chevrolet Cobalt 2022"
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--ink-primary)]"
+                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
               />
             </div>
 
@@ -175,7 +175,7 @@ export function BookingSection({
                 name="serviceName"
                 value={selectedService}
                 onChange={(e) => onServiceChange(e.target.value)}
-                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--ink-primary)]"
+                className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent)]"
               >
                 <option value="">Нужна консультация / осмотр</option>
                 {services.map((item) => (
@@ -201,14 +201,14 @@ export function BookingSection({
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Например: стук справа на неровностях, желательно заехать после 17:00"
-              className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--ink-primary)]"
+              className="mt-1.5 w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none transition-colors focus:border-[var(--accent)]"
             />
           </div>
 
           {errorText && (
             <div
               role="alert"
-              className="mt-4 rounded-md border border-red-300 bg-red-50 px-3.5 py-2.5 text-sm text-red-800"
+              className="mt-4 rounded-md border border-red-500/40 bg-red-950/50 px-3.5 py-2.5 text-sm text-red-200"
             >
               {errorText}
             </div>
@@ -217,7 +217,7 @@ export function BookingSection({
           {successText && (
             <div
               role="status"
-              className="mt-4 flex items-start gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-900"
+              className="mt-4 flex items-start gap-2 rounded-md border border-emerald-500/40 bg-emerald-950/50 px-3.5 py-2.5 text-sm text-emerald-200"
             >
               <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{successText}</span>
@@ -225,7 +225,7 @@ export function BookingSection({
           )}
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-            <span className="text-xs text-[var(--ink-secondary)]">
+            <span className="font-mono text-xs text-[var(--ink-secondary)]">
               Все цены рассчитываются в UZS
             </span>
             <button

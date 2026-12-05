@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function AdminPlaceholderPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-12">
-      <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6">
+      <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6">
         <h1 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
           Админ-панель USTA AUTO
         </h1>
@@ -12,7 +12,7 @@ export default function AdminPlaceholderPage() {
         </p>
         <Link
           href="/"
-          className="mt-5 inline-flex rounded-md bg-[var(--ink-primary)] px-4 py-2 text-sm font-medium text-white"
+          className="mt-5 inline-flex rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--accent-hover)]"
         >
           Вернуться на сайт
         </Link>

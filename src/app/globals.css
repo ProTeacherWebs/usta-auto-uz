@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f5f4f0;
-  --bg-surface: #eae7df;
-  --bg-elevated: #ffffff;
-  --ink-primary: #141517;
-  --ink-secondary: #4b5159;
-  --border-subtle: #d5d0c5;
-  --accent: #d64015;
-  --accent-hover: #b8340e;
+  --bg-canvas: #0b0c0e;
+  --bg-surface: #131519;
+  --bg-elevated: #1a1d23;
+  --ink-primary: #f4f2ec;
+  --ink-secondary: #989da8;
+  --border-subtle: rgba(244, 242, 236, 0.12);
+  --border-strong: rgba(244, 242, 236, 0.24);
+  --accent: #ff4d1c;
+  --accent-hover: #e03c10;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

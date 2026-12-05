@@ -17,7 +17,7 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
   return (
     <section
       id="workshop"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#141517] py-14 text-white sm:py-20"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#0B0C0E] py-14 text-white sm:py-20"
     >
       <ShaderBackdrop />
 
@@ -43,20 +43,20 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
           </ul>
         </div>
 
-        <div className="rounded-lg border border-neutral-700 bg-neutral-900/90 p-6 backdrop-blur-sm lg:col-span-5">
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[#131519]/90 p-6 backdrop-blur-sm lg:col-span-5">
           <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
             <ShieldCheck className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
             <span>Контакты и заезд</span>
           </div>
 
-          <dl className="mt-5 space-y-4 border-t border-neutral-800 pt-5 text-sm">
+          <dl className="mt-5 space-y-4 border-t border-[var(--border-subtle)] pt-5 text-sm">
             <div>
-              <dt className="text-xs text-neutral-400">Адрес</dt>
+              <dt className="text-xs text-[var(--ink-secondary)]">Адрес</dt>
               <dd className="mt-1 flex items-start gap-2 text-neutral-100">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <span>
                   {settings.address}
-                  <span className="mt-0.5 block text-xs text-neutral-400">
+                  <span className="mt-0.5 block text-xs text-[var(--ink-secondary)]">
                     {settings.landmark}
                   </span>
                 </span>
@@ -64,7 +64,7 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
             </div>
 
             <div>
-              <dt className="text-xs text-neutral-400">Телефоны приёмки</dt>
+              <dt className="text-xs text-[var(--ink-secondary)]">Телефоны приёмки</dt>
               <dd className="mt-1 space-y-1 font-mono text-sm">
                 <a
                   href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
@@ -84,7 +84,7 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
             </div>
 
             <div>
-              <dt className="text-xs text-neutral-400">Режим работы</dt>
+              <dt className="text-xs text-[var(--ink-secondary)]">Режим работы</dt>
               <dd className="mt-1 font-mono text-xs text-neutral-200 sm:text-sm">
                 {settings.work_hours}
               </dd>

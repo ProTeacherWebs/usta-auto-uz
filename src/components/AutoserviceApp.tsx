@@ -6,6 +6,7 @@ import type { ServiceItem, SiteSettingsMap } from "@/lib/default-data";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { Header } from "./Header";
 import { HeroSection } from "./HeroSection";
+import { RemotionShowcaseSection } from "./RemotionShowcaseSection";
 import { ServicesCatalog } from "./ServicesCatalog";
 import { StackedCasesSection } from "./StackedCasesSection";
 import { ProcessSection } from "./ProcessSection";
@@ -39,6 +40,7 @@ export function AutoserviceApp({ settings, services }: AutoserviceAppProps) {
               featuredServices={services}
               onSelectService={handleSelectService}
             />
+            <RemotionShowcaseSection onSelectService={handleSelectService} />
             <ServicesCatalog
               services={services}
               onSelectService={handleSelectService}

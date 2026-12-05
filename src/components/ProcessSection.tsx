@@ -46,7 +46,7 @@ export function ProcessSection() {
         y: 26,
         opacity: 0,
         duration: 0.55,
-        stagger: 0.12,
+        stagger: 0.1,
         ease: "power2.out",
         clearProps: "transform,opacity",
         scrollTrigger: {
@@ -64,7 +64,7 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-14 sm:py-20"
+      className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
@@ -80,7 +80,7 @@ export function ProcessSection() {
           {WORKFLOW_STEPS.map((item) => (
             <li
               key={item.step}
-              className="process-step-card flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
+              className="process-step-card flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
             >
               <div>
                 <span className="font-mono text-xs font-semibold text-[var(--accent)]">

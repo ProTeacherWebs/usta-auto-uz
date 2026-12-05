@@ -10,8 +10,9 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
+  { href: "#diagnostic-showcase", label: "Стенд" },
   { href: "#services", label: "Прайс" },
-  { href: "#process", label: "Как работаем" },
+  { href: "#process", label: "Процесс" },
   { href: "#workshop", label: "О цехе" },
   { href: "#booking", label: "Запись" },
 ];
@@ -20,12 +21,12 @@ export function Header({ settings }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#0B0C0E]/92 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-7">
           <Link
             href="/"
-            className="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)]"
+            className="font-display text-base font-bold tracking-tight text-[var(--ink-primary)] sm:text-lg"
           >
             {settings.brand_name}
           </Link>
@@ -44,7 +45,7 @@ export function Header({ settings }: HeaderProps) {
               href="/tg"
               className="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
             >
-              Telegram Mini App
+              Mini App
             </Link>
             <Link
               href="/admin"
@@ -58,7 +59,7 @@ export function Header({ settings }: HeaderProps) {
         <div className="flex items-center gap-3">
           <a
             href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
-            className="hidden items-center gap-2 font-mono text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent)] sm:inline-flex"
+            className="hidden items-center gap-2 font-mono text-sm font-medium text-[var(--ink-primary)] transition-colors hover:text-[var(--accent)] sm:inline-flex"
           >
             <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <span>{settings.phone_primary}</span>
@@ -76,7 +77,7 @@ export function Header({ settings }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-primary)] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -84,7 +85,7 @@ export function Header({ settings }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-4 md:hidden">
+        <div className="border-t border-[var(--border-subtle)] bg-[#0B0C0E] px-4 py-4 md:hidden">
           <nav aria-label="Мобильная навигация" className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => (
               <a

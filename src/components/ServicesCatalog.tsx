@@ -47,7 +47,7 @@ export function ServicesCatalog({
           <div
             role="tablist"
             aria-label="Фильтр услуг по категориям"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5"
           >
             {availableCategories.map((category) => {
               const isSelected = activeCategory === category;
@@ -58,20 +58,28 @@ export function ServicesCatalog({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(category)}
-                  className={`min-h-10 rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`relative min-h-9 rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     isSelected
-                      ? "bg-[var(--ink-primary)] text-white"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]"
+                      ? "text-white"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
-                  {category}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="service-tab-pill"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-md bg-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+        <div className="mt-8 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
           <AnimatePresence mode="popLayout" initial={false}>
             {filtered.length === 0 ? (
               <motion.div
@@ -93,7 +101,7 @@ export function ServicesCatalog({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.22 }}
-                    className="grid gap-4 p-5 sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-6"
+                    className="grid gap-4 p-5 transition-colors hover:bg-white/[0.02] sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-6"
                   >
                     <div className="sm:col-span-6">
                       <div className="flex flex-wrap items-center gap-2.5">
@@ -122,7 +130,7 @@ export function ServicesCatalog({
                       <button
                         type="button"
                         onClick={() => onSelectService(service.title)}
-                        className="min-h-10 shrink-0 rounded-md border border-[var(--ink-primary)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--accent)] hover:border-[var(--accent)] hover:text-white"
+                        className="min-h-10 shrink-0 rounded-md border border-[var(--border-strong)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white"
                       >
                         Выбрать
                       </button>

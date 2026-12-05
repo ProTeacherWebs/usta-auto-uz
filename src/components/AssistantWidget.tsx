@@ -134,15 +134,15 @@ export function AssistantWidget() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 flex h-[470px] w-[min(calc(100vw-2.5rem),380px)] flex-col overflow-hidden rounded-lg border border-[var(--ink-primary)] bg-[var(--bg-elevated)] shadow-[6px_6px_0px_0px_#141517]"
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-3 flex h-[470px] w-[min(calc(100vw-2.5rem),380px)] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#131519] shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--ink-primary)] px-4 py-3 text-white">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[#0B0C0E] px-4 py-3 text-white">
               <div>
                 <h3 className="font-display text-sm font-semibold">
                   Ассистент USTA AUTO
                 </h3>
-                <p className="text-xs text-neutral-300">
+                <p className="text-xs text-[var(--ink-secondary)]">
                   База знаний сервиса и AI-консультант
                 </p>
               </div>
@@ -150,13 +150,13 @@ export function AssistantWidget() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Закрыть чат ассистента"
-                className="rounded p-1.5 text-neutral-300 transition-colors hover:bg-neutral-800 hover:text-white"
+                className="rounded p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 space-y-3 overflow-y-auto bg-[var(--bg-canvas)] p-4">
+            <div className="flex-1 space-y-3 overflow-y-auto bg-[#0B0C0E] p-4">
               {messages.map((item) => (
                 <div
                   key={item.id}
@@ -167,8 +167,8 @@ export function AssistantWidget() {
                   <div
                     className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
                       item.role === "user"
-                        ? "bg-[var(--ink-primary)] text-white"
-                        : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+                        ? "bg-[var(--accent)] text-white"
+                        : "border border-[var(--border-subtle)] bg-[#1A1D23] text-[var(--ink-primary)]"
                     }`}
                   >
                     {item.text}
@@ -186,21 +186,21 @@ export function AssistantWidget() {
               ))}
 
               {loading && (
-                <div className="inline-block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
+                <div className="inline-block rounded-lg border border-[var(--border-subtle)] bg-[#1A1D23] px-3.5 py-2 text-xs text-[var(--ink-secondary)]">
                   Подбираю ответ...
                 </div>
               )}
               <div ref={listEndRef} />
             </div>
 
-            <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2">
+            <div className="border-t border-[var(--border-subtle)] bg-[#131519] px-3 py-2">
               <div className="flex flex-wrap gap-1.5">
                 {SUGGESTED_QUESTIONS.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => void sendQuestion(q)}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-left text-[11px] text-[var(--ink-primary)] transition-colors hover:border-[var(--ink-primary)]"
+                    className="rounded border border-[var(--border-subtle)] bg-[#1A1D23] px-2 py-1 text-left text-[11px] text-[var(--ink-primary)] transition-colors hover:border-[var(--accent)]"
                   >
                     {q}
                   </button>
@@ -210,7 +210,7 @@ export function AssistantWidget() {
 
             <form
               onSubmit={handleFormSubmit}
-              className="flex items-center gap-2 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3"
+              className="flex items-center gap-2 border-t border-[var(--border-subtle)] bg-[#131519] p-3"
             >
               <input
                 type="text"
@@ -218,7 +218,7 @@ export function AssistantWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Задайте вопрос по ремонту или цене..."
                 aria-label="Сообщение ассистенту"
-                className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)] outline-none focus:border-[var(--ink-primary)]"
+                className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[#0B0C0E] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-neutral-500 outline-none focus:border-[var(--accent)]"
               />
               <button
                 type="submit"
@@ -238,7 +238,7 @@ export function AssistantWidget() {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Свернуть AI-ассистента" : "Открыть AI-ассистента"}
-        className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[var(--ink-primary)] bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-[4px_4px_0px_0px_#141517] transition-transform hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+        className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-white/20 bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(255,77,28,0.35)] transition-transform hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
       >
         <MessageSquare className="h-4 w-4" aria-hidden="true" />
         <span>{open ? "Свернуть" : "Спросить мастера"}</span>

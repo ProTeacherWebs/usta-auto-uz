@@ -40,7 +40,7 @@ export function HeroSection({
     const playPromise = videoEl.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {
-        // Браузер может ограничить автоплей в режиме экономии энергии
+        // Браузер может ограничить автоплей
       });
     }
   }, []);
@@ -96,7 +96,7 @@ export function HeroSection({
   return (
     <section
       ref={outerRef}
-      className="relative border-b border-[var(--border-subtle)] bg-[#141517] text-white lg:min-h-[135svh]"
+      className="relative border-b border-[var(--border-subtle)] bg-[#0B0C0E] text-[var(--ink-primary)] lg:min-h-[135svh]"
     >
       <div className="relative overflow-hidden lg:sticky lg:top-0 lg:flex lg:min-h-[92svh] lg:items-center">
         <video
@@ -112,21 +112,21 @@ export function HeroSection({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141517]/95 via-[#141517]/80 to-[#141517]/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0C0E]/96 via-[#0B0C0E]/82 to-[#0B0C0E]/65"
         />
 
         <div className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16">
           <div className="lg:col-span-7">
             <LineRevealHeading
               text={settings.hero_title}
-              className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl"
+              className="font-display text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl"
             />
 
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-200 sm:text-lg"
+              className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg"
             >
               {settings.hero_subtitle}
             </motion.p>
@@ -140,7 +140,7 @@ export function HeroSection({
               </a>
               <a
                 href="#services"
-                className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 bg-[#141517]/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#141517]"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[#131519]/80 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#0B0C0E]"
               >
                 Смотреть прайс в сумах
               </a>
@@ -152,7 +152,7 @@ export function HeroSection({
                     ? "Воспроизвести фоновое видео"
                     : "Поставить фоновое видео на паузу"
                 }
-                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-[#141517]/70 px-3.5 py-2.5 font-mono text-xs text-neutral-200 transition-colors hover:border-white/60 hover:text-white"
+                className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[#131519]/70 px-3.5 py-2.5 font-mono text-xs text-neutral-300 transition-colors hover:border-white/50 hover:text-white"
               >
                 {isPaused ? (
                   <>
@@ -168,7 +168,7 @@ export function HeroSection({
               </button>
             </div>
 
-            <dl className="mt-10 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-2">
+            <dl className="mt-10 grid gap-4 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2">
               <div className="flex items-start gap-3">
                 <MapPin
                   className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
@@ -206,7 +206,7 @@ export function HeroSection({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Бланк ориентировочных цен"
-            className="rounded-lg border border-neutral-800 bg-[var(--bg-elevated)] p-5 text-[var(--ink-primary)] shadow-[6px_6px_0px_0px_#D64015] sm:p-6 lg:col-span-5"
+            className="rounded-xl border border-[var(--border-strong)] bg-[#131519]/92 p-5 text-[var(--ink-primary)] backdrop-blur-md sm:p-6 lg:col-span-5"
           >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
               <div className="flex items-center gap-2">
@@ -214,7 +214,7 @@ export function HeroSection({
                   className="h-4 w-4 text-[var(--accent)]"
                   aria-hidden="true"
                 />
-                <span className="font-display text-sm font-semibold text-[var(--ink-primary)]">
+                <span className="font-display text-sm font-semibold text-white">
                   Быстрый выбор работ
                 </span>
               </div>
@@ -232,14 +232,14 @@ export function HeroSection({
                     className="group flex w-full items-start justify-between gap-3 text-left"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent)]">
+                      <p className="text-sm font-semibold text-white transition-colors group-hover:text-[var(--accent)]">
                         {service.title}
                       </p>
                       <p className="mt-0.5 font-mono text-xs text-[var(--ink-secondary)]">
                         {service.category} · {service.duration}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-sm font-semibold text-[var(--ink-primary)]">
+                    <span className="shrink-0 font-mono text-sm font-semibold text-[var(--accent)]">
                       {formatUzs(service.priceUzs)}
                     </span>
                   </button>
@@ -248,7 +248,7 @@ export function HeroSection({
             </ul>
 
             <div className="mt-4 border-t border-[var(--border-subtle)] pt-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-              Нажмите на нужную позицию, чтобы сразу подставить её в заявку на запись, или задайте вопрос ассистенту в правом нижнем углу.
+              Нажмите на позицию, чтобы сразу подставить её в форму записи, или спросите ассистента в правом нижнем углу.
             </div>
           </motion.aside>
         </div>

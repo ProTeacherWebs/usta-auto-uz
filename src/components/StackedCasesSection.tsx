@@ -19,10 +19,7 @@ const DIRECTION_CARDS = [
     summary:
       "Замена масла, фильтров и технических жидкостей с контролем узлов по чек-листу из 24 пунктов.",
     details: "Подбор допусков под Chevrolet, Kia, Hyundai, BYD и Toyota.",
-    surface: "#FFFFFF",
-    textClass: "text-[#141517]",
-    mutedClass: "text-[#4B5159]",
-    borderClass: "border-[#D5D0C5]",
+    surface: "#131519",
   },
   {
     id: "diag",
@@ -34,10 +31,7 @@ const DIRECTION_CARDS = [
     summary:
       "Чтение всех электронных блоков, проверка топливных коррекций, катушек, датчиков и АКПП.",
     details: "Выдаём конкретный лист неисправностей без навязывания лишних замен.",
-    surface: "#EAE7DF",
-    textClass: "text-[#141517]",
-    mutedClass: "text-[#4B5159]",
-    borderClass: "border-[#C7C1B4]",
+    surface: "#171A20",
   },
   {
     id: "chassis",
@@ -49,10 +43,7 @@ const DIRECTION_CARDS = [
     summary:
       "Устранение стуков, замена сайлентблоков, шаровых, амортизаторов и точная геометрия колёс.",
     details: "Распечатка углов установки колёс до и после регулировки.",
-    surface: "#FFFFFF",
-    textClass: "text-[#141517]",
-    mutedClass: "text-[#4B5159]",
-    borderClass: "border-[#D5D0C5]",
+    surface: "#1C2028",
   },
   {
     id: "engine",
@@ -64,10 +55,7 @@ const DIRECTION_CARDS = [
     summary:
       "Плановая замена ремня и роликов ГРМ, водяной помпы и сальников строго по меткам производителя.",
     details: "Гарантийный талон на выполненные работы — 6 месяцев.",
-    surface: "#141517",
-    textClass: "text-white",
-    mutedClass: "text-neutral-300",
-    borderClass: "border-neutral-700",
+    surface: "#111317",
   },
 ];
 
@@ -116,7 +104,7 @@ export function StackedCasesSection({
               },
             })
             .to(inner, { scale: 1 - depth * 0.035 }, 0)
-            .to(shade, { opacity: Math.min(0.1 * depth, 0.35) }, 0);
+            .to(shade, { opacity: Math.min(0.14 * depth, 0.45) }, 0);
         });
 
         ScrollTrigger.refresh();
@@ -154,7 +142,7 @@ export function StackedCasesSection({
               }
             >
               <div
-                className={`stack-card-inner relative overflow-hidden rounded-xl border p-6 sm:p-8 ${card.borderClass} ${card.textClass}`}
+                className="stack-card-inner relative overflow-hidden rounded-xl border border-[var(--border-strong)] p-6 text-[var(--ink-primary)] sm:p-8"
                 style={{
                   backgroundColor: card.surface,
                   transformOrigin: "50% 0%",
@@ -165,19 +153,19 @@ export function StackedCasesSection({
                     <span className="font-mono text-xs font-semibold text-[var(--accent)]">
                       Пост {card.index} · {card.duration}
                     </span>
-                    <h3 className="mt-2 font-display text-xl font-bold tracking-tight sm:text-2xl">
+                    <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
                       {card.title}
                     </h3>
-                    <p className={`mt-3 max-w-2xl text-sm leading-relaxed sm:text-base ${card.mutedClass}`}>
+                    <p className="mt-3 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base">
                       {card.summary}
                     </p>
-                    <p className={`mt-2 text-xs ${card.mutedClass}`}>
+                    <p className="mt-2 text-xs text-[var(--ink-secondary)]">
                       {card.details}
                     </p>
                   </div>
 
                   <div className="flex flex-col items-start gap-3 md:col-span-4 md:items-end">
-                    <div className="font-mono text-xl font-semibold sm:text-2xl">
+                    <div className="font-mono text-xl font-semibold text-white sm:text-2xl">
                       {formatUzs(card.priceUzs)}
                     </div>
                     <button
