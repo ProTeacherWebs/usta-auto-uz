@@ -1,0 +1,125 @@
+"use client";
+
+import Link from "next/link";
+import { Menu, Phone, X } from "lucide-react";
+import { useState } from "react";
+import type { SiteSettingsMap } from "@/lib/default-data";
+
+interface HeaderProps {
+  settings: SiteSettingsMap;
+}
+
+const NAV_ITEMS = [
+  { href: "#services", label: "Прайс" },
+  { href: "#process", label: "Как работаем" },
+  { href: "#workshop", label: "О цехе" },
+  { href: "#booking", label: "Запись" },
+];
+
+export function Header({ settings }: HeaderProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <div className="flex items-center gap-6">
+          <Link
+            href="/"
+            className="font-display text-lg font-bold tracking-tight text-[var(--ink-primary)]"
+          >
+            {settings.brand_name}
+          </Link>
+
+          <nav aria-label="Основная навигация" className="hidden items-center gap-5 md:flex">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Link
+              href="/tg"
+              className="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            >
+              Telegram Mini App
+            </Link>
+            <Link
+              href="/admin"
+              className="text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
+            >
+              Админка
+            </Link>
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
+            className="hidden items-center gap-2 font-mono text-sm font-medium text-[var(--ink-primary)] hover:text-[var(--accent)] sm:inline-flex"
+          >
+            <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+            <span>{settings.phone_primary}</span>
+          </a>
+
+          <a
+            href="#booking"
+            className="hidden rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] sm:inline-flex"
+          >
+            Записаться
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Закрыть меню" : "Открыть меню"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] md:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-4 md:hidden">
+          <nav aria-label="Мобильная навигация" className="flex flex-col gap-3">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-1.5 text-base font-medium text-[var(--ink-primary)]"
+              >
+                {item.label}
+              </a>
+            ))}
+            <Link
+              href="/tg"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 text-base font-medium text-[var(--ink-primary)]"
+            >
+              Telegram Mini App
+            </Link>
+            <Link
+              href="/admin"
+              onClick={() => setMobileOpen(false)}
+              className="py-1.5 text-base font-medium text-[var(--ink-primary)]"
+            >
+              Админ-панель
+            </Link>
+            <a
+              href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
+              className="mt-1 inline-flex items-center gap-2 font-mono text-sm font-medium text-[var(--accent)]"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {settings.phone_primary}
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
