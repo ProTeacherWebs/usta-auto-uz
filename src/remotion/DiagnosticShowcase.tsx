@@ -72,8 +72,8 @@ export function DiagnosticShowcase({
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: "#0B0C0E",
-        color: "#F4F2EC",
+        backgroundColor: "#090A0D",
+        color: "#F5F7FA",
         fontFamily: "var(--font-golos), system-ui, sans-serif",
         padding: 48,
         justifyContent: "space-between",
@@ -86,7 +86,7 @@ export function DiagnosticShowcase({
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderBottom: "1px solid rgba(244, 242, 236, 0.14)",
+          borderBottom: "1px solid rgba(245, 247, 250, 0.14)",
           paddingBottom: 20,
         }}
       >
@@ -95,7 +95,7 @@ export function DiagnosticShowcase({
             style={{
               fontFamily: "var(--font-plex-mono), monospace",
               fontSize: 15,
-              color: "#FF4D1C",
+              color: "#60A5FA",
               letterSpacing: "0.06em",
             }}
           >
@@ -118,11 +118,11 @@ export function DiagnosticShowcase({
             textAlign: "right",
             fontFamily: "var(--font-plex-mono), monospace",
             fontSize: 16,
-            color: "#989DA8",
+            color: "#8E96A4",
           }}
         >
           <div>ВРЕМЯ В БОКСЕ: {durationLabel}</div>
-          <div style={{ color: "#F4F2EC", marginTop: 4 }}>
+          <div style={{ color: "#F5F7FA", marginTop: 4 }}>
             СКАН: {Math.round(scanProgress)}%
           </div>
         </div>
@@ -135,7 +135,7 @@ export function DiagnosticShowcase({
             style={{
               position: "relative",
               height: 6,
-              backgroundColor: "#1A1D23",
+              backgroundColor: "#181C24",
               borderRadius: 999,
               overflow: "hidden",
               marginBottom: 28,
@@ -145,7 +145,7 @@ export function DiagnosticShowcase({
               style={{
                 width: `${scanBeamX}%`,
                 height: "100%",
-                backgroundColor: "#FF4D1C",
+                backgroundColor: "#2563EB",
               }}
             />
           </div>
@@ -169,8 +169,8 @@ export function DiagnosticShowcase({
                   style={{
                     transform: `translateY(${(1 - cardEnter) * 20}px)`,
                     opacity: cardEnter,
-                    backgroundColor: "#131519",
-                    border: "1px solid rgba(244, 242, 236, 0.14)",
+                    backgroundColor: "#111318",
+                    border: "1px solid rgba(245, 247, 250, 0.14)",
                     borderRadius: 12,
                     padding: 24,
                   }}
@@ -179,7 +179,7 @@ export function DiagnosticShowcase({
                     style={{
                       fontFamily: "var(--font-plex-mono), monospace",
                       fontSize: 14,
-                      color: "#FF4D1C",
+                      color: "#60A5FA",
                     }}
                   >
                     {node.code}
@@ -187,7 +187,7 @@ export function DiagnosticShowcase({
                   <div style={{ fontSize: 22, fontWeight: 600, marginTop: 8 }}>
                     {node.name}
                   </div>
-                  <div style={{ fontSize: 16, color: "#989DA8", marginTop: 6 }}>
+                  <div style={{ fontSize: 16, color: "#8E96A4", marginTop: 6 }}>
                     {node.status}
                   </div>
                 </div>
@@ -210,8 +210,8 @@ export function DiagnosticShowcase({
         >
           <div
             style={{
-              backgroundColor: "#131519",
-              border: "1px solid rgba(244, 242, 236, 0.14)",
+              backgroundColor: "#111318",
+              border: "1px solid rgba(245, 247, 250, 0.14)",
               borderRadius: 12,
               padding: 28,
             }}
@@ -220,7 +220,7 @@ export function DiagnosticShowcase({
               style={{
                 fontFamily: "var(--font-plex-mono), monospace",
                 fontSize: 14,
-                color: "#989DA8",
+                color: "#8E96A4",
                 marginBottom: 16,
               }}
             >
@@ -244,7 +244,7 @@ export function DiagnosticShowcase({
                     justifyContent: "space-between",
                     alignItems: "center",
                     padding: "14px 0",
-                    borderBottom: "1px solid rgba(244, 242, 236, 0.1)",
+                    borderBottom: "1px solid rgba(245, 247, 250, 0.1)",
                     fontSize: 22,
                   }}
                 >
@@ -277,7 +277,7 @@ export function DiagnosticShowcase({
                   fontFamily: "var(--font-plex-mono), monospace",
                   fontSize: 34,
                   fontWeight: 700,
-                  color: "#FF4D1C",
+                  color: "#60A5FA",
                 }}
               >
                 {formatUzs(animatedTotal)}
@@ -291,7 +291,7 @@ export function DiagnosticShowcase({
                 transform: `scale(${0.92 + stampSpring * 0.08})`,
                 opacity: stampSpring,
                 marginTop: 18,
-                backgroundColor: "#FF4D1C",
+                backgroundColor: "#2563EB",
                 color: "#FFFFFF",
                 borderRadius: 10,
                 padding: "16px 24px",
@@ -317,8 +317,8 @@ export function DiagnosticShowcase({
           justifyContent: "space-between",
           fontFamily: "var(--font-plex-mono), monospace",
           fontSize: 14,
-          color: "#989DA8",
-          borderTop: "1px solid rgba(244, 242, 236, 0.12)",
+          color: "#8E96A4",
+          borderTop: "1px solid rgba(245, 247, 250, 0.12)",
           paddingTop: 14,
         }}
       >

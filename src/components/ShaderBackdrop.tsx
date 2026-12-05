@@ -47,13 +47,13 @@ const FRAGMENT_SHADER = `
     float q = fbm(uv * 2.4 + vec2(t, -t * 0.6));
     float r = fbm(uv * 3.1 + vec2(q + 1.7, q * 0.8 - t));
 
-    vec3 charcoal = vec3(0.078, 0.082, 0.090);
-    vec3 graphite = vec3(0.135, 0.140, 0.152);
-    vec3 ember = vec3(0.839, 0.251, 0.082);
+    vec3 charcoal = vec3(0.035, 0.039, 0.051);
+    vec3 graphite = vec3(0.086, 0.098, 0.130);
+    vec3 sapphire = vec3(0.145, 0.388, 0.922);
 
     vec3 color = mix(charcoal, graphite, smoothstep(0.25, 0.78, r));
-    float accentMask = smoothstep(0.68, 0.96, q * r * 1.45);
-    color = mix(color, ember, accentMask * 0.28);
+    float accentMask = smoothstep(0.66, 0.96, q * r * 1.45);
+    color = mix(color, sapphire, accentMask * 0.28);
 
     gl_FragColor = vec4(color, 1.0);
   }
@@ -202,14 +202,14 @@ export function ShaderBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#141517]"
+      className="pointer-events-none absolute inset-0 overflow-hidden bg-[#090A0D]"
     >
       {/* Статический fallback для слабых устройств и reduced-motion */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 82% 28%, rgba(214, 64, 21, 0.22), transparent 52%), radial-gradient(circle at 18% 80%, rgba(255, 255, 255, 0.05), transparent 45%), #141517",
+            "radial-gradient(circle at 82% 28%, rgba(37, 99, 235, 0.22), transparent 52%), radial-gradient(circle at 18% 80%, rgba(255, 255, 255, 0.05), transparent 45%), #090A0D",
         }}
       />
       <canvas

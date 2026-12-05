@@ -17,15 +17,18 @@ export default function RemotionPlayerClient({
 }: RemotionPlayerClientProps) {
   return (
     <Player
+      key={inputProps.carName}
       component={DiagnosticShowcase}
       inputProps={inputProps}
       durationInFrames={240}
       compositionWidth={1280}
       compositionHeight={720}
       fps={30}
-      controls
+      controls={false}
+      clickToPlay={false}
       loop
       autoPlay={autoPlay}
+      initiallyMuted
       acknowledgeRemotionLicense
       style={{
         width: "100%",

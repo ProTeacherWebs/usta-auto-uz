@@ -7,7 +7,7 @@ interface FooterProps {
 
 export function Footer({ settings }: FooterProps) {
   return (
-    <footer className="bg-[#0B0C0E] py-12 text-sm text-[var(--ink-secondary)]">
+    <footer className="bg-[#090A0D] py-12 text-sm text-[var(--ink-secondary)]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-6 border-b border-[var(--border-subtle)] pb-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-md space-y-1.5">

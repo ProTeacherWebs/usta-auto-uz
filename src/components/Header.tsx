@@ -21,7 +21,7 @@ export function Header({ settings }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#0B0C0E]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[#090A0D]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-7">
           <Link
@@ -31,7 +31,7 @@ export function Header({ settings }: HeaderProps) {
             {settings.brand_name}
           </Link>
 
-          <nav aria-label="Основная навигация" className="hidden items-center gap-5 lg:flex">
+          <nav aria-label="Основная навигация" className="hidden items-center gap-6 lg:flex">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
@@ -41,25 +41,13 @@ export function Header({ settings }: HeaderProps) {
                 {item.label}
               </a>
             ))}
-            <Link
-              href="/tg"
-              className="whitespace-nowrap text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-            >
-              Mini App
-            </Link>
-            <Link
-              href="/admin"
-              className="whitespace-nowrap text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-            >
-              Админка
-            </Link>
           </nav>
         </div>
 
         <div className="flex items-center gap-3">
           <a
             href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
-            className="hidden items-center gap-2 whitespace-nowrap font-mono text-sm font-medium text-[var(--ink-primary)] transition-colors hover:text-[var(--accent)] sm:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap font-mono text-sm font-medium text-[var(--ink-primary)] transition-colors hover:text-[#60A5FA] sm:inline-flex"
           >
             <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
             <span>{settings.phone_primary}</span>
@@ -85,7 +73,7 @@ export function Header({ settings }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[var(--border-subtle)] bg-[#0B0C0E] px-4 py-4 lg:hidden">
+        <div className="border-t border-[var(--border-subtle)] bg-[#090A0D] px-4 py-4 lg:hidden">
           <nav aria-label="Мобильная навигация" className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => (
               <a
@@ -97,23 +85,9 @@ export function Header({ settings }: HeaderProps) {
                 {item.label}
               </a>
             ))}
-            <Link
-              href="/tg"
-              onClick={() => setMobileOpen(false)}
-              className="py-1.5 text-base font-medium text-[var(--ink-primary)]"
-            >
-              Telegram Mini App
-            </Link>
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className="py-1.5 text-base font-medium text-[var(--ink-primary)]"
-            >
-              Админ-панель
-            </Link>
             <a
               href={`tel:${settings.phone_primary.replace(/[^\d+]/g, "")}`}
-              className="mt-1 inline-flex items-center gap-2 font-mono text-sm font-medium text-[var(--accent)]"
+              className="mt-1 inline-flex items-center gap-2 font-mono text-sm font-medium text-[#60A5FA]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               {settings.phone_primary}

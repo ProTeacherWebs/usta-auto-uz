@@ -17,7 +17,7 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
   return (
     <section
       id="workshop"
-      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#0B0C0E] py-14 text-white sm:py-20"
+      className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#090A0D] py-14 text-white sm:py-20"
     >
       <ShaderBackdrop />
 
@@ -43,7 +43,7 @@ export function WorkshopSection({ settings }: WorkshopSectionProps) {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[#131519]/90 p-6 backdrop-blur-sm lg:col-span-5">
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[#111318]/90 p-6 backdrop-blur-sm lg:col-span-5">
           <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
             <ShieldCheck className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
             <span>Контакты и заезд</span>

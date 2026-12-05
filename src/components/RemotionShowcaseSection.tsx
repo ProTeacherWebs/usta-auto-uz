@@ -11,7 +11,7 @@ const RemotionPlayerClient = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex aspect-video w-full items-center justify-center bg-[#0B0C0E] font-mono text-xs text-[var(--ink-secondary)]">
+      <div className="flex aspect-video w-full items-center justify-center bg-[#090A0D] font-mono text-xs text-[var(--ink-secondary)]">
         Загрузка диагностического стенда...
       </div>
     ),
@@ -123,7 +123,7 @@ export function RemotionShowcaseSection({
           </div>
 
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#0B0C0E] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+            <div className="overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[#090A0D] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
               <RemotionPlayerClient
                 inputProps={inputProps}
                 autoPlay={!prefersReduced}
