@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { MotionConfig } from "motion/react";
 import type { ServiceItem, SiteSettingsMap } from "@/lib/default-data";
+import { SmoothScrollProvider } from "./SmoothScrollProvider";
 import { Header } from "./Header";
 import { HeroSection } from "./HeroSection";
 import { ServicesCatalog } from "./ServicesCatalog";
+import { StackedCasesSection } from "./StackedCasesSection";
 import { ProcessSection } from "./ProcessSection";
 import { WorkshopSection } from "./WorkshopSection";
 import { BookingSection } from "./BookingSection";
@@ -28,29 +30,32 @@ export function AutoserviceApp({ settings, services }: AutoserviceAppProps) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col">
-        <Header settings={settings} />
-        <main className="flex-1">
-          <HeroSection
-            settings={settings}
-            featuredServices={services}
-            onSelectService={handleSelectService}
-          />
-          <ServicesCatalog
-            services={services}
-            onSelectService={handleSelectService}
-          />
-          <ProcessSection />
-          <WorkshopSection settings={settings} />
-          <BookingSection
-            services={services}
-            selectedService={selectedService}
-            onServiceChange={setSelectedService}
-          />
-        </main>
-        <Footer settings={settings} />
-        <AssistantWidget />
-      </div>
+      <SmoothScrollProvider>
+        <div className="flex min-h-screen flex-col">
+          <Header settings={settings} />
+          <main className="flex-1">
+            <HeroSection
+              settings={settings}
+              featuredServices={services}
+              onSelectService={handleSelectService}
+            />
+            <ServicesCatalog
+              services={services}
+              onSelectService={handleSelectService}
+            />
+            <StackedCasesSection onSelectService={handleSelectService} />
+            <ProcessSection />
+            <WorkshopSection settings={settings} />
+            <BookingSection
+              services={services}
+              selectedService={selectedService}
+              onServiceChange={setSelectedService}
+            />
+          </main>
+          <Footer settings={settings} />
+          <AssistantWidget />
+        </div>
+      </SmoothScrollProvider>
     </MotionConfig>
   );
 }

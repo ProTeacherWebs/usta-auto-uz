@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "@/lib/gsap";
 
 const WORKFLOW_STEPS = [
   {
@@ -41,8 +40,6 @@ export function ProcessSection() {
     if (prefersReduced || !sectionRef.current) {
       return;
     }
-
-    gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
       gsap.from(".process-step-card", {
