@@ -35,11 +35,7 @@ export function AutoserviceApp({ settings, services }: AutoserviceAppProps) {
         <div className="flex min-h-screen flex-col">
           <Header settings={settings} />
           <main className="flex-1">
-            <HeroSection
-              settings={settings}
-              featuredServices={services}
-              onSelectService={handleSelectService}
-            />
+            <HeroSection settings={settings} />
             <RemotionShowcaseSection onSelectService={handleSelectService} />
             <ServicesCatalog
               services={services}
