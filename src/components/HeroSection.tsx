@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { MapPin, Clock, Wrench } from "lucide-react";
+import { Clock, MapPin, Pause, Play, Wrench } from "lucide-react";
 import type { ServiceItem, SiteSettingsMap } from "@/lib/default-data";
 import { formatUzs } from "@/lib/format";
 
@@ -17,21 +18,72 @@ export function HeroSection({
   onSelectService,
 }: HeroSectionProps) {
   const quickEstimateList = featuredServices.slice(0, 4);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      videoEl.pause();
+      return;
+    }
+
+    const playPromise = videoEl.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // Браузер может ограничить автоплей в режиме экономии энергии
+      });
+    }
+  }, []);
+
+  function toggleVideoPlayback() {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      void videoEl.play();
+      setIsPaused(false);
+    } else {
+      videoEl.pause();
+      setIsPaused(true);
+    }
+  }
 
   return (
-    <section className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-20">
+    <section className="relative overflow-hidden border-b border-[var(--border-subtle)] bg-[#141517] text-white">
+      <video
+        ref={videoRef}
+        src="/videos/hero-autoservice.mp4"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#141517]/95 via-[#141517]/80 to-[#141517]/65"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-20">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-7"
         >
-          <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-[var(--ink-primary)] sm:text-5xl">
+          <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
             {settings.hero_title}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-200 sm:text-lg">
             {settings.hero_subtitle}
           </p>
 
@@ -44,23 +96,41 @@ export function HeroSection({
             </a>
             <a
               href="#services"
-              className="inline-flex min-h-11 items-center justify-center rounded-md border border-[var(--ink-primary)] bg-transparent px-6 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:bg-[var(--ink-primary)] hover:text-white"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-white/40 bg-[#141517]/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#141517]"
             >
               Смотреть прайс в сумах
             </a>
+            <button
+              type="button"
+              onClick={toggleVideoPlayback}
+              aria-label={isPaused ? "Воспроизвести фоновое видео" : "Поставить фоновое видео на паузу"}
+              className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 bg-[#141517]/70 px-3.5 py-2.5 font-mono text-xs text-neutral-200 transition-colors hover:border-white/60 hover:text-white"
+            >
+              {isPaused ? (
+                <>
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Видео</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Пауза</span>
+                </>
+              )}
+            </button>
           </div>
 
-          <dl className="mt-10 grid gap-4 border-t border-[var(--border-subtle)] pt-6 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-4 border-t border-white/15 pt-6 sm:grid-cols-2">
             <div className="flex items-start gap-3">
               <MapPin
                 className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
                 aria-hidden="true"
               />
               <div>
-                <dt className="text-xs font-semibold text-[var(--ink-primary)]">
+                <dt className="text-xs font-semibold text-white">
                   Адрес мастерской
                 </dt>
-                <dd className="mt-0.5 text-sm text-[var(--ink-secondary)]">
+                <dd className="mt-0.5 text-sm text-neutral-300">
                   {settings.address}
                 </dd>
               </div>
@@ -72,10 +142,10 @@ export function HeroSection({
                 aria-hidden="true"
               />
               <div>
-                <dt className="text-xs font-semibold text-[var(--ink-primary)]">
+                <dt className="text-xs font-semibold text-white">
                   График работы
                 </dt>
-                <dd className="mt-0.5 font-mono text-xs leading-relaxed text-[var(--ink-secondary)] sm:text-sm">
+                <dd className="mt-0.5 font-mono text-xs leading-relaxed text-neutral-300 sm:text-sm">
                   {settings.work_hours}
                 </dd>
               </div>
@@ -88,7 +158,7 @@ export function HeroSection({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Бланк ориентировочных цен"
-          className="rounded-lg border border-[var(--ink-primary)] bg-[var(--bg-elevated)] p-5 shadow-[6px_6px_0px_0px_#141517] sm:p-6 lg:col-span-5"
+          className="rounded-lg border border-neutral-800 bg-[var(--bg-elevated)] p-5 text-[var(--ink-primary)] shadow-[6px_6px_0px_0px_#D64015] sm:p-6 lg:col-span-5"
         >
           <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3.5">
             <div className="flex items-center gap-2">
