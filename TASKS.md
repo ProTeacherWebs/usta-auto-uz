@@ -22,11 +22,11 @@
 - [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 3. AI-ассистент (БД + Gemini 3.1 Flash Lite / Groq)
-- [ ] Установить `@google/genai` и реализовать `src/lib/ai-assistant.ts`
-- [ ] Реализовать поиск ответа в `faq_entries` с приоритетом базы знаний админки
-- [ ] При отсутствии ответа — запрос в Gemini 3.1 Flash Lite или Groq и автосохранение вопроса и ответа в `faq_entries` и `chat_messages`
-- [ ] Подключить виджет ассистента к `POST /api/assistant`
-- [ ] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
+- [x] Установить `@google/genai` и реализовать `src/lib/ai-assistant.ts`
+- [x] Реализовать поиск ответа в `faq_entries` с приоритетом базы знаний админки
+- [x] При отсутствии ответа — запрос в Gemini 3.1 Flash Lite или Groq и автосохранение вопроса и ответа в `faq_entries` и `chat_messages`
+- [x] Подключить виджет ассистента к `POST /api/assistant`
+- [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 4. Админ-панель (`/admin`)
 - [ ] Реализовать авторизацию админа (`src/lib/admin-auth.ts`, `/api/admin/auth`)
