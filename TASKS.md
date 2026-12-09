@@ -14,12 +14,12 @@
 - [x] Проверить подключение к GitHub, инициализировать репозиторий и запушить Этап 1
 
 ## Этап 2. База данных Neon (через CLI) и API контента / заявок
-- [ ] Создать проект БД в Neon через `neon.cmd`
-- [ ] Настроить Drizzle ORM (`src/db/schema.ts`, `src/db/index.ts`, `drizzle.config.ts`)
-- [ ] Накатить схему (`drizzle-kit push`) и заполнить начальными данными (`src/db/seed.ts`)
-- [ ] Реализовать `GET /api/content` и `POST /api/feedback`
-- [ ] Подключить главную страницу и форму записи к реальной БД Neon
-- [ ] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
+- [x] Создать проект БД в Neon через `neon.cmd`
+- [x] Настроить Drizzle ORM (`src/db/schema.ts`, `src/db/index.ts`, `drizzle.config.ts`)
+- [x] Накатить схему (`drizzle-kit push`) и заполнить начальными данными (`src/db/seed.ts`)
+- [x] Реализовать `GET /api/content` и `POST /api/feedback`
+- [x] Подключить главную страницу и форму записи к реальной БД Neon
+- [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 3. AI-ассистент (БД + Gemini 3.1 Flash Lite / Groq)
 - [ ] Установить `@google/genai` и реализовать `src/lib/ai-assistant.ts`
