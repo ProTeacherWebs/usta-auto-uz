@@ -239,8 +239,8 @@ async function askGemini(
   question: string,
   apiKey: string
 ): Promise<string | null> {
-  const ai = new GoogleGenAI({ apiKey });
-  const models = ["gemini-3.1-flash-lite-preview", "gemini-2.5-flash-lite"];
+  const ai = new GoogleGenAI({ apiKey, apiVersion: "v1" });
+  const models = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
 
   for (const model of models) {
     try {
@@ -250,7 +250,7 @@ async function askGemini(
         config: {
           systemInstruction: systemPrompt,
           temperature: 0.3,
-          maxOutputTokens: 350,
+          maxOutputTokens: 500,
         },
       });
       const text = response.text?.trim();
@@ -268,40 +268,44 @@ async function askGroq(
   question: string,
   apiKey: string
 ): Promise<string | null> {
-  try {
-    const response = await fetch(
-      "https://api.groq.com/openai/v1/chat/completions",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: "llama-3.3-70b-versatile",
-          temperature: 0.3,
-          max_tokens: 350,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: question },
-          ],
-        }),
+  const models = ["qwen/qwen3.8-27b", "openai/gpt-oss-120b"];
+  for (const model of models) {
+    try {
+      const response = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            max_tokens: 500,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: question },
+            ],
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        console.warn(`Groq API error (${model}):`, response.status);
+        continue;
       }
-    );
 
-    if (!response.ok) {
-      console.warn("Groq API error:", response.status);
-      return null;
+      const data = (await response.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      const text = data.choices?.[0]?.message?.content?.trim();
+      if (text) return text;
+    } catch (error) {
+      console.warn(`Groq request failed (${model}):`, error);
     }
-
-    const data = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string } }>;
-    };
-    return data.choices?.[0]?.message?.content?.trim() || null;
-  } catch (error) {
-    console.warn("Groq request failed:", error);
-    return null;
   }
+  return null;
 }
 
 export async function askLlmProvider(

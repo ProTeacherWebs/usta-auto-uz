@@ -7,8 +7,8 @@
 - **База данных**: Neon PostgreSQL + `drizzle-orm` + `@neondatabase/serverless`.
 - **Валидация**: `zod`.
 - **AI-провайдеры**:
-  1. Primary: Google Gemini (`@google/genai`, модель `gemini-3.1-flash-lite-preview`, резервная `gemini-2.5-flash-lite`).
-  2. Secondary: Groq API (`https://api.groq.com/openai/v1/chat/completions`, модель `llama-3.3-70b-versatile`).
+  1. Primary: Google Gemini (`@google/genai`, `apiVersion: "v1"`, модель `gemini-3.1-flash-lite`, резервная `gemini-3.5-flash-lite`).
+  2. Secondary: Groq API (`https://api.groq.com/openai/v1/chat/completions`, модель `qwen/qwen3.8-27b`).
 - **Тестирование**: Playwright (`@playwright/test`).
 
 ## 2. Схема базы данных (Neon PostgreSQL)
