@@ -131,6 +131,8 @@ export function AssistantWidget() {
         {open && (
           <motion.section
             aria-label="Чат с AI-ассистентом автосервиса"
+            data-lenis-prevent
+            data-lenis-prevent-wheel
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -156,7 +158,11 @@ export function AssistantWidget() {
               </button>
             </div>
 
-            <div className="flex-1 space-y-3 overflow-y-auto bg-[#090A0D] p-4">
+            <div
+              data-lenis-prevent
+              data-lenis-prevent-wheel
+              className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#090A0D] p-4"
+            >
               {messages.map((item) => (
                 <div
                   key={item.id}
