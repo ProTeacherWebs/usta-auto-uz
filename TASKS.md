@@ -35,10 +35,10 @@
 - [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 5. Telegram Mini App (`/tg`) и интеграция с ботом
-- [ ] Реализовать отправку заявок обратной связи в Telegram-бота (`src/lib/telegram.ts`)
-- [ ] Реализовать webhook `/api/telegram/webhook` для команды `/start` с кнопкой Mini App
-- [ ] Сверстать мобильный интерфейс `/tg` с подключением Telegram WebApp SDK
-- [ ] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
+- [x] Реализовать отправку заявок обратной связи в Telegram-бота (`src/lib/telegram.ts`)
+- [x] Реализовать webhook `/api/telegram/webhook` для команды `/start` с кнопкой Mini App
+- [x] Сверстать мобильный интерфейс `/tg` с подключением Telegram WebApp SDK
+- [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 6. E2E-тестирование (Playwright), финальная проверка и `CONTEXT_SNAPSHOT.md`
 - [ ] Установить `@playwright/test` и настроить `playwright.config.ts`

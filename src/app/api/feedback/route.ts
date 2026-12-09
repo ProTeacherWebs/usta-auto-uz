@@ -1,8 +1,10 @@
+import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb, hasDatabaseUrl } from "@/db";
 import { feedbackRequests } from "@/db/schema";
 import { normalizeUzPhone } from "@/lib/format";
+import { sendFeedbackToTelegram } from "@/lib/telegram";
 
 const feedbackBodySchema = z.object({
   name: z.string().trim().min(2, "Укажите имя (минимум 2 символа)").max(100),
@@ -68,12 +70,29 @@ export async function POST(request: Request) {
       })
       .returning();
 
+    const tgResult = await sendFeedbackToTelegram({
+      id: created.id,
+      name: created.name,
+      phone: created.phone,
+      carModel: created.carModel,
+      serviceName: created.serviceName,
+      message: created.message,
+      source: created.source,
+    });
+
+    if (tgResult.sent) {
+      await db
+        .update(feedbackRequests)
+        .set({ telegramSent: true })
+        .where(eq(feedbackRequests.id, created.id));
+    }
+
     return NextResponse.json(
       {
         id: created.id,
         status: created.status,
         phone: created.phone,
-        telegramSent: created.telegramSent,
+        telegramSent: tgResult.sent,
       },
       { status: 201 }
     );
