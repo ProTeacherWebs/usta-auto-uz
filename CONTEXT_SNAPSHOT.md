@@ -5,6 +5,7 @@
 ## 1. Репозиторий и окружение
 - **Папка проекта**: `d:\Миша\19-30\salary\autoservice`
 - **GitHub**: `https://github.com/ProTeacherWebs/usta-auto-uz.git` (ветка `main`)
+- **Production URL (Vercel)**: `https://usta-auto-uz.vercel.app` (проект `teacherswebs-projects/usta-auto-uz`)
 - **Стек**: Next.js 16.5 (App Router, `cacheComponents: true`), React 19, TypeScript, Tailwind CSS v4, Drizzle ORM, Neon Postgres, Motion, GSAP + ScrollTrigger, Lenis, Remotion Player, Playwright.
 - **Локальные скиллы** (`.agents/skills/`): `antislop-ui`, `antislop-copywriting`, `frontend-design`, `frontend-atlas`, `remotion-best-practices`, `taste`.
 
