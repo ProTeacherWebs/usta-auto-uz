@@ -40,9 +40,33 @@ const STOP_WORDS = new Set([
 ]);
 
 function extractTokens(normalized: string): string[] {
-  const words = normalized.split(" ").filter((word) => word.length >= 3);
+  const words = normalized.split(" ").filter((word) => word.length >= 2);
   const meaningful = words.filter((word) => !STOP_WORDS.has(word));
   return meaningful.length > 0 ? meaningful : words;
+}
+
+function parseKeywords(raw: string): string[] {
+  return raw
+    .split(/[,;|\n]+/)
+    .map((part) => normalizeQuestion(part))
+    .filter(Boolean);
+}
+
+function containsWholePhrase(haystack: string, phrase: string): boolean {
+  if (!phrase) return false;
+  const paddedHaystack = ` ${haystack} `;
+  const paddedPhrase = ` ${phrase} `;
+  if (paddedHaystack.includes(paddedPhrase)) {
+    return true;
+  }
+
+  // Для одиночных длинных слов допускаем совпадение по основе (без окончания)
+  if (!phrase.includes(" ") && phrase.length >= 5) {
+    const stem = phrase.slice(0, -1);
+    const words = haystack.split(" ");
+    return words.some((w) => w.length >= 4 && w.startsWith(stem));
+  }
+  return false;
 }
 
 function tokenMatchScore(queryTokens: string[], entryTokens: string[]): number {
@@ -92,18 +116,51 @@ export async function findMatchingFaq(
     return 0;
   });
 
-  // 1. Точное совпадение
-  const exact = sorted.find((item) => item.normalizedQuestion === normalized);
-  if (exact) {
-    return {
-      id: exact.id,
-      question: exact.question,
-      answer: exact.answer,
-      source: exact.source,
-    };
+  // 1. Точное совпадение вопроса или точное совпадение с одним из тегов/ключевых слов
+  for (const item of sorted) {
+    const tags = parseKeywords(item.keywords);
+    if (item.normalizedQuestion === normalized || tags.includes(normalized)) {
+      return {
+        id: item.id,
+        question: item.question,
+        answer: item.answer,
+        source: item.source,
+      };
+    }
   }
 
-  // 2. Подстрочное совпадение (только для осмысленно длинных фраз)
+  // 2. Поиск по ключевым словам / тегам внутри фразы пользователя
+  let bestTagMatch: FaqMatch | null = null;
+  let bestTagScore = 0;
+
+  for (const item of sorted) {
+    const tags = parseKeywords(item.keywords);
+    if (tags.length === 0) continue;
+
+    let score = 0;
+    for (const tag of tags) {
+      if (containsWholePhrase(normalized, tag)) {
+        // Более длинные/многословные теги дают больший вес
+        score += tag.includes(" ") ? 2.2 : 1.0 + Math.min(tag.length, 10) * 0.05;
+      }
+    }
+
+    if (score > bestTagScore) {
+      bestTagScore = score;
+      bestTagMatch = {
+        id: item.id,
+        question: item.question,
+        answer: item.answer,
+        source: item.source,
+      };
+    }
+  }
+
+  if (bestTagMatch && bestTagScore >= 1.0) {
+    return bestTagMatch;
+  }
+
+  // 3. Подстрочное совпадение вопроса
   if (normalized.length >= 10) {
     const substringMatch = sorted.find(
       (item) =>
@@ -121,13 +178,14 @@ export async function findMatchingFaq(
     }
   }
 
-  // 3. Поиск по ключевым токенам
+  // 4. Поиск по ключевым токенам (вопрос + теги)
   const queryTokens = extractTokens(normalized);
   let bestMatch: FaqMatch | null = null;
   let bestScore = 0;
 
   for (const item of sorted) {
-    const entryTokens = extractTokens(item.normalizedQuestion);
+    const combinedEntryText = `${item.normalizedQuestion} ${parseKeywords(item.keywords).join(" ")}`;
+    const entryTokens = extractTokens(combinedEntryText);
     const score = tokenMatchScore(queryTokens, entryTokens);
     if (score > bestScore) {
       bestScore = score;
@@ -140,7 +198,7 @@ export async function findMatchingFaq(
     }
   }
 
-  if (bestMatch && bestScore >= 0.62) {
+  if (bestMatch && bestScore >= 0.58) {
     return bestMatch;
   }
 

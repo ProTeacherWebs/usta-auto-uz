@@ -9,6 +9,7 @@ import { normalizeQuestion } from "@/lib/format";
 
 const createFaqSchema = z.object({
   question: z.string().trim().min(2, "Укажите вопрос").max(400),
+  keywords: z.string().trim().max(500).optional().default(""),
   answer: z.string().trim().min(2, "Укажите ответ").max(2000),
   source: z.enum(["admin", "ai"]).optional().default("admin"),
 });
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
     .values({
       question: parsed.data.question,
       normalizedQuestion: normalizeQuestion(parsed.data.question),
+      keywords: parsed.data.keywords,
       answer: parsed.data.answer,
       source: parsed.data.source,
     })

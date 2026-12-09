@@ -1,5 +1,5 @@
 import { config } from "dotenv";
-import { count } from "drizzle-orm";
+import { count, eq } from "drizzle-orm";
 import {
   DEFAULT_FAQ,
   DEFAULT_SERVICES,
@@ -39,19 +39,28 @@ async function seed() {
     );
   }
 
-  const [{ value: faqCount }] = await db
-    .select({ value: count() })
-    .from(faqEntries);
+  const existingFaqs = await db.select().from(faqEntries);
+  const byNormalized = new Map(
+    existingFaqs.map((row) => [row.normalizedQuestion, row])
+  );
 
-  if (faqCount === 0) {
-    await db.insert(faqEntries).values(
-      DEFAULT_FAQ.map((item) => ({
+  for (const item of DEFAULT_FAQ) {
+    const normalized = normalizeQuestion(item.question);
+    const existing = byNormalized.get(normalized);
+    if (!existing) {
+      await db.insert(faqEntries).values({
         question: item.question,
-        normalizedQuestion: normalizeQuestion(item.question),
+        normalizedQuestion: normalized,
+        keywords: item.keywords,
         answer: item.answer,
         source: item.source,
-      }))
-    );
+      });
+    } else if (!existing.keywords) {
+      await db
+        .update(faqEntries)
+        .set({ keywords: item.keywords, updatedAt: new Date() })
+        .where(eq(faqEntries.id, existing.id));
+    }
   }
 
   const [finalSettings, finalServices, finalFaq] = await Promise.all([

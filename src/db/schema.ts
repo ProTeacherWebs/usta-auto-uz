@@ -29,6 +29,7 @@ export const faqEntries = pgTable("faq_entries", {
   id: serial("id").primaryKey(),
   question: text("question").notNull(),
   normalizedQuestion: text("normalized_question").notNull(),
+  keywords: text("keywords").default("").notNull(),
   answer: text("answer").notNull(),
   source: text("source").default("admin").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),

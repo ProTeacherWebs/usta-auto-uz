@@ -8,6 +8,7 @@ import { normalizeQuestion } from "@/lib/format";
 
 const updateFaqSchema = z.object({
   question: z.string().trim().min(2).max(400).optional(),
+  keywords: z.string().trim().max(500).optional(),
   answer: z.string().trim().min(2).max(2000).optional(),
   source: z.enum(["admin", "ai"]).optional(),
 });
@@ -43,6 +44,7 @@ export async function PATCH(
   const updateData: {
     question?: string;
     normalizedQuestion?: string;
+    keywords?: string;
     answer?: string;
     source?: string;
     updatedAt: Date;
@@ -51,6 +53,9 @@ export async function PATCH(
   if (parsed.data.question !== undefined) {
     updateData.question = parsed.data.question;
     updateData.normalizedQuestion = normalizeQuestion(parsed.data.question);
+  }
+  if (parsed.data.keywords !== undefined) {
+    updateData.keywords = parsed.data.keywords;
   }
   if (parsed.data.answer !== undefined) {
     updateData.answer = parsed.data.answer;
