@@ -41,8 +41,8 @@
 - [x] Прогнать `lint`, `tsc`, `build`, сделать коммит и push
 
 ## Этап 6. E2E-тестирование (Playwright), финальная проверка и `CONTEXT_SNAPSHOT.md`
-- [ ] Установить `@playwright/test` и настроить `playwright.config.ts`
-- [ ] Написать E2E-тесты для сайта, формы обратной связи, AI-ассистента, админки (редактирование/удаление сообщений) и `/tg`
-- [ ] Прогнать `lint`, `tsc`, `build` и `playwright test`
-- [ ] Записать `CONTEXT_SNAPSHOT.md` (для безопасного `/compact`)
-- [ ] Обновить `TASKS.md`, сделать финальный коммит и push в GitHub
+- [x] Установить `@playwright/test` и настроить `playwright.config.ts`
+- [x] Написать E2E-тесты для сайта, формы обратной связи, AI-ассистента, админки (редактирование/удаление сообщений) и `/tg`
+- [x] Прогнать `lint`, `tsc`, `build` и `playwright test`
+- [x] Записать `CONTEXT_SNAPSHOT.md` (для безопасного `/compact`)
+- [x] Обновить `TASKS.md`, сделать финальный коммит и push в GitHub
